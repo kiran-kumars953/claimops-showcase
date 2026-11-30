@@ -8,13 +8,16 @@ OCR + LLM extraction → human review → a 10-rule policy engine → carrier ha
 
 [![CI](https://github.com/kiran-kumars953/claimops-showcase/actions/workflows/ci.yml/badge.svg)](https://github.com/kiran-kumars953/claimops-showcase/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-
-<table align="center"><tr><td align="center" width="72"><img src="https://go-skill-icons.vercel.app/api/icons?i=react&theme=dark" width="32" height="32" alt="React"/><br/><sub>React</sub></td><td align="center" width="72"><img src="https://go-skill-icons.vercel.app/api/icons?i=ts&theme=dark" width="32" height="32" alt="TypeScript"/><br/><sub>TypeScript</sub></td><td align="center" width="72"><img src="https://go-skill-icons.vercel.app/api/icons?i=spring&theme=dark" width="32" height="32" alt="Spring Boot"/><br/><sub>Spring Boot</sub></td><td align="center" width="72"><img src="https://go-skill-icons.vercel.app/api/icons?i=fastapi&theme=dark" width="32" height="32" alt="FastAPI"/><br/><sub>FastAPI</sub></td><td align="center" width="72"><img src="https://raw.githubusercontent.com/kiran-kumars953/kiran-kumars953/main/assets/ocr.svg" width="32" height="32" alt="Tesseract"/><br/><sub>Tesseract</sub></td><td align="center" width="72"><img src="https://go-skill-icons.vercel.app/api/icons?i=huggingface&theme=dark" width="32" height="32" alt="Hugging Face"/><br/><sub>Hugging Face</sub></td><td align="center" width="72"><img src="https://go-skill-icons.vercel.app/api/icons?i=docker&theme=dark" width="32" height="32" alt="Docker"/><br/><sub>Docker</sub></td></tr></table>
-
+![Java](https://img.shields.io/badge/Java_17-Spring_Boot_3.2-6DB33F?logo=springboot&logoColor=white)
+![React](https://img.shields.io/badge/React-TypeScript-61DAFB?logo=react&logoColor=black)
+![Python](https://img.shields.io/badge/Python-FastAPI-009688?logo=fastapi&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
 
 </div>
 
 ---
+
+> **Origin:** I built CLAIMops at **Aseuro Technologies**, where I was a Junior Software Engineer on the AI team (Sep 2025 – Jun 2026). This public showcase is where I carry the improvements forward: typed frontend, tests, CI and docs. It contains no client data or credentials.
 
 ![CLAIMops TPA dashboard](docs/screenshots/dashboard.png)
 
@@ -78,13 +81,6 @@ sequenceDiagram
 More detail: [architecture](docs/ARCHITECTURE.md) · [business rules](docs/BUSINESS_LOGIC.md) · [technical notes](docs/TECHNICAL_DOCUMENTATION.md)
 
 ## Tech stack
-
-<table align="center">
-<tr><td><b>Frontend</b></td><td><table><tr><td align="center" width="80"><img src="https://go-skill-icons.vercel.app/api/icons?i=react&theme=dark" width="40" height="40" alt="React"/><br/>React</td><td align="center" width="80"><img src="https://go-skill-icons.vercel.app/api/icons?i=ts&theme=dark" width="40" height="40" alt="TypeScript"/><br/>TypeScript</td><td align="center" width="80"><img src="https://go-skill-icons.vercel.app/api/icons?i=vite&theme=dark" width="40" height="40" alt="Vite"/><br/>Vite</td><td align="center" width="80"><img src="https://go-skill-icons.vercel.app/api/icons?i=materialui&theme=dark" width="40" height="40" alt="Material UI"/><br/>Material UI</td><td align="center" width="80"><img src="https://go-skill-icons.vercel.app/api/icons?i=reactrouter&theme=dark" width="40" height="40" alt="React Router"/><br/>React Router</td></tr></table></td></tr>
-<tr><td><b>Backend</b></td><td><table><tr><td align="center" width="80"><img src="https://go-skill-icons.vercel.app/api/icons?i=java&theme=dark" width="40" height="40" alt="Java"/><br/>Java</td><td align="center" width="80"><img src="https://go-skill-icons.vercel.app/api/icons?i=spring&theme=dark" width="40" height="40" alt="Spring Boot"/><br/>Spring Boot</td><td align="center" width="80"><img src="https://raw.githubusercontent.com/kiran-kumars953/kiran-kumars953/main/assets/icon-spring-security.svg" width="40" height="40" alt="Spring Security"/><br/>Spring Security</td><td align="center" width="80"><img src="https://go-skill-icons.vercel.app/api/icons?i=jwt&theme=dark" width="40" height="40" alt="JWT"/><br/>JWT</td><td align="center" width="80"><img src="https://go-skill-icons.vercel.app/api/icons?i=hibernate&theme=dark" width="40" height="40" alt="Hibernate"/><br/>Hibernate</td><td align="center" width="80"><img src="https://raw.githubusercontent.com/kiran-kumars953/kiran-kumars953/main/assets/icon-flyway.svg" width="40" height="40" alt="Flyway"/><br/>Flyway</td><td align="center" width="80"><img src="https://raw.githubusercontent.com/kiran-kumars953/kiran-kumars953/main/assets/icon-pdf.svg" width="40" height="40" alt="iText / PDFBox"/><br/>iText / PDFBox</td></tr></table></td></tr>
-<tr><td><b>AI service</b></td><td><table><tr><td align="center" width="80"><img src="https://go-skill-icons.vercel.app/api/icons?i=python&theme=dark" width="40" height="40" alt="Python"/><br/>Python</td><td align="center" width="80"><img src="https://go-skill-icons.vercel.app/api/icons?i=fastapi&theme=dark" width="40" height="40" alt="FastAPI"/><br/>FastAPI</td><td align="center" width="80"><img src="https://raw.githubusercontent.com/kiran-kumars953/kiran-kumars953/main/assets/icon-pdf.svg" width="40" height="40" alt="pdfplumber"/><br/>pdfplumber</td><td align="center" width="80"><img src="https://raw.githubusercontent.com/kiran-kumars953/kiran-kumars953/main/assets/ocr.svg" width="40" height="40" alt="Tesseract"/><br/>Tesseract</td><td align="center" width="80"><img src="https://go-skill-icons.vercel.app/api/icons?i=huggingface&theme=dark" width="40" height="40" alt="Hugging Face"/><br/>Hugging Face</td></tr></table></td></tr>
-<tr><td><b>Data / Delivery</b></td><td><table><tr><td align="center" width="80"><img src="https://go-skill-icons.vercel.app/api/icons?i=mysql&theme=dark" width="40" height="40" alt="MySQL"/><br/>MySQL</td><td align="center" width="80"><img src="https://go-skill-icons.vercel.app/api/icons?i=docker&theme=dark" width="40" height="40" alt="Docker"/><br/>Docker</td><td align="center" width="80"><img src="https://go-skill-icons.vercel.app/api/icons?i=githubactions&theme=dark" width="40" height="40" alt="GitHub Actions"/><br/>GitHub Actions</td></tr></table></td></tr>
-</table>
 
 | Layer | Tech |
 |---|---|

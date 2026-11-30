@@ -5,6 +5,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+- README: origin note (built at Aseuro Technologies; improvements continued in this showcase).
+
 ### Changed
 - Frontend: replaced every `any` with typed backend DTOs (`BackendClaim`, `BackendDocument`), MUI `SelectChangeEvent` and React `ElementType`; `no-explicit-any` is enforced again.
 
