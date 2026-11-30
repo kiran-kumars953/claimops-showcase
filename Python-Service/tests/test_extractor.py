@@ -132,3 +132,46 @@ def test_process_claim_documents_fails_cleanly_without_text(monkeypatch):
     )
     assert result["status"] == "FAILED"
     assert result["confidence"] == 0.0
+
+
+# --- Regex fallback for the discharge summary + final bill -------------------
+
+BILL_TEXT = """
+CITY CARE HOSPITAL
+DISCHARGE SUMMARY AND FINAL BILL
+Patient Name: Ravi Kumar
+Hospital Name: City Care Hospital
+Admission Date: 10/03/2024
+Discharge Date: 15/03/2024
+Diagnosis: Fracture of left radius
+Bill Number: INV-2024/0042
+Bill Date: 15/03/2024
+Total Bill Amount: 45,000
+"""
+
+
+def test_regex_fallback_bill_extracts_all_fields():
+    # Regression: an invalid character range in the bill-number pattern used to raise
+    # re.error, which silently dropped every bill field when the LLM was unavailable.
+    data = extractor.regex_fallback_extract("DISCHARGE_SUMMARY_AND_FINAL_BILL", BILL_TEXT)
+    assert data["combined_patient_name"] == "Ravi Kumar"
+    assert data["bill_number"] == "INV-2024/0042"
+    assert data["final_bill_amount"] == "45,000"
+    assert data["diagnosis"] == "Fracture of left radius"
+
+
+def test_both_documents_with_llm_down_give_full_confidence(monkeypatch):
+    texts = {"form.pdf": CLAIM_FORM_TEXT, "bill.png": BILL_TEXT}
+    monkeypatch.setattr(extractor, "extract_content", lambda path, cid: texts[path])
+    monkeypatch.setattr(extractor, "call_huggingface_llm", lambda p, c: (_ for _ in ()).throw(RuntimeError("down")))
+
+    result = extractor.process_claim_documents(
+        "CLM-3",
+        [
+            {"path": "form.pdf", "type": "CLAIM_FORM"},
+            {"path": "bill.png", "type": "DISCHARGE_SUMMARY_AND_FINAL_BILL"},
+        ],
+    )
+    assert result["warnings"] == []
+    assert result["data"]["bill_number"] == "INV-2024/0042"
+    assert result["confidence"] == 1.0

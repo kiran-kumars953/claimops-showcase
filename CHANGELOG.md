@@ -5,6 +5,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Fixed
+- Extraction: invalid character range in the bill-number regex raised `re.error` and silently dropped all bill fields when the LLM was unavailable. Field accuracy on the benchmark went from 75% to 99.5%. Regression tests added.
+
+### Added
+- `Python-Service/benchmarks/`: synthetic claim generator and scoring script; results in the README.
+
 ### Added
 - README: origin note (built at Aseuro Technologies; improvements continued in this showcase).
 

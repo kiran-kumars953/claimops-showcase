@@ -245,7 +245,7 @@ def regex_fallback_extract(doc_type: str, text: str) -> dict:
         "combined_hospital_name": find(r"Hospital\s*Name[:\-]?\s*([A-Za-z0-9 .,&()-]+)"),
         "combined_admission_date": find(r"Admission\s*Date[:\-]?\s*(\d{4}-\d{2}-\d{2}|\d{2}/\d{2}/\d{4})"),
         "combined_discharge_date": find(r"Discharge\s*Date[:\-]?\s*(\d{4}-\d{2}-\d{2}|\d{2}/\d{2}/\d{4})"),
-        "bill_number": find(r"Bill\s*Number[:\-]?\s*([A-Za-z0-9\\-/]+)"),
+        "bill_number": find(r"Bill\s*Number[:\-]?\s*([A-Za-z0-9/-]+)"),
         "bill_date": find(r"Bill\s*Date[:\-]?\s*(\d{4}-\d{2}-\d{2}|\d{2}/\d{2}/\d{4})"),
         "final_bill_amount": find(r"(?:Total|Final)\s*Bill\s*Amount[:\-]?\s*([0-9,]+(?:\.\d+)?)"),
         "diagnosis": find(r"Diagnosis[:\-]?\s*([A-Za-z0-9 ,.-]+)"),
