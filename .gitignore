@@ -48,3 +48,7 @@ Backend/build_output.txt
 Backend/debug_log.txt
 Backend/error_log.txt
 Backend/effective-pom
+
+# Benchmark output (regenerate with Python-Service/benchmarks/generate_samples.py)
+Python-Service/benchmarks/docs/
+Python-Service/benchmarks/truth.json

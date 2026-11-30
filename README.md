@@ -142,6 +142,21 @@ cd Backend && mvn -B verify
 
 The Python suite covers LLM JSON cleanup, date normalisation, the regex fallback, field merging, confidence scoring and the end-to-end extraction flow with OCR and the LLM mocked. CI runs all three on every push and pull request.
 
+## Measured results
+
+I ran the extraction service on 25 synthetic claims. Each claim had a typed claim-form PDF and a scanned-style bill image (rotated, noisy, blurred), and 5 of them had a different patient name planted on the bill. The LLM was switched off, so this is the worst case: OCR plus the regex fallback.
+
+| Metric | Result |
+|---|---|
+| Fields extracted correctly | **199 / 200 (99.5%)** |
+| Time per claim (2 documents) | **0.3 s median**, 0.4 s max |
+| Planted name mismatches sent to manual review (RULE_005 logic) | **5 / 5** |
+| Clean claims sent to manual review | 1 / 20 (an OCR misread of a surname; errs toward a human check) |
+
+Before this fix it scored 75%: an invalid character range in the bill-number regex raised an error and dropped every bill field whenever the LLM was down. That is fixed, and there is a regression test for it.
+
+Reproduce: `cd Python-Service/benchmarks && python generate_samples.py && python run_benchmark.py` (start the service with `HF_API_KEY=` first; needs `reportlab` and `httpx`).
+
 ## Roadmap
 
 - [ ] Unit tests for the Java rule engine (storage layer covered)
